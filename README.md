@@ -21,11 +21,22 @@ or on Windows
 venv\Scripts\activate
 ```
 
-Install Flask
+Install dependencies
 ```console
-$ pip install Flask
-$ pip install Flask-SQLAlchemy
+$ pip install -r requirements.txt
 ```
+
+### AI setup (natural-language add)
+
+This app can turn a free-form sentence (e.g. *"buy milk tomorrow and call the dentist on Friday"*)
+into multiple structured to-dos using the OpenAI API. Add your key to a `.env` file
+in the project root:
+
+```console
+OPENAI_API_KEY=sk-your-key-here
+```
+
+Without a valid key the AI box shows a friendly error; the rest of the app still works.
 
 Set environment variables in terminal
 ```console

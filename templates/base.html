@@ -14,6 +14,29 @@
     <div style="margin-top: 50px;" class="ui container">
         <h1 class="ui center aligned header">To Do App</h1>
 
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="ui info message">
+            <ul class="list">
+                {% for message in messages %}
+                <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <form class="ui form" action="/add_ai" method="post">
+            <div class="field">
+                <label>Add with AI ✨</label>
+                <textarea name="text" rows="2"
+                    placeholder="e.g. buy milk tomorrow and call the dentist on Friday"></textarea>
+            </div>
+            <button class="ui purple button" type="submit">Add with AI ✨</button>
+        </form>
+
+        <div class="ui horizontal divider">or</div>
+
         <form class="ui form" action="/add" method="post">
             <div class="field">
                 <label>Todo Title</label>
@@ -32,6 +55,10 @@
             <span class="ui gray label">Not Complete</span>
             {% else %}
             <span class="ui green label">Completed</span>
+            {% endif %}
+
+            {% if todo.due_date %}
+            <span class="ui teal label">Due {{ todo.due_date }}</span>
             {% endif %}
 
             <a class="ui blue button" href="/update/{{ todo.id }}">Update</a>
